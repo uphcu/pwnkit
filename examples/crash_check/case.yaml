@@ -1,0 +1,13 @@
+name: crash_check
+adapter:
+  kind: auto
+  path: ../local_secret/target
+  delivery: argv
+oracle:
+  type: crash
+  signals: [11]
+search:
+  kind: single
+  payload: "CRASH"
+budget:
+  minutes: 1

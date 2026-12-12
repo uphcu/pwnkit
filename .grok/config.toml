@@ -1,0 +1,9 @@
+# Project-scoped Grok Build MCP configuration
+# Docs: https://github.com/xai-org/grok-build
+
+[mcp_servers.pwnkit]
+command = "python3"
+args = ["-m", "pwnkit.mcp_server"]
+enabled = true
+startup_timeout_sec = 30
+tool_timeout_sec = 300

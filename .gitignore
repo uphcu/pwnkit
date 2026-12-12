@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite-*
+found.bin
+bin/nodump
+examples/*/target
+*.egg-info/
+dist/
+build/
+.pytest_cache/

@@ -1,0 +1,15 @@
+name: timeout_check
+# 응답이 없는 표적: unknown(timeout) 으로 분류되어야 한다(lose 로 뭉개면 브루트가 조용히 0%가 된다).
+adapter:
+  kind: auto
+  argv: ["sleep", "5"]
+  delivery: stdin
+  timeout: 0.2
+oracle:
+  type: marker
+  value: "WIN"
+search:
+  kind: single
+  payload: "x"
+budget:
+  minutes: 1

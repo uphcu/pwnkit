@@ -1,0 +1,20 @@
+name: local_greedy
+adapter:
+  kind: auto
+  path: ../local_secret/target
+  delivery: stdin
+control:
+  payload: "zzz\n"
+  expect: {type: exit_code, value: 1}
+  forbid_crash: true
+oracle:
+  type: marker
+  value: "WIN "
+  field: out
+search:
+  kind: greedy
+  alphabet: "k9x0z"
+  max_len: 3
+  metric_regex: 'score=(\d+)'
+budget:
+  minutes: 5

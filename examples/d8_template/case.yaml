@@ -1,0 +1,17 @@
+name: d8_template
+# d8(V8) 문제용 템플릿 — x86 네이티브에서만 동작한다(qemu-user 금지).
+# path 는 d8/icudtl.dat/snapshot_blob.bin 이 있는 디렉터리로 맞춰라.
+adapter:
+  kind: d8
+  path: ~/wh2026/overdrive/d8
+  delivery: file          # payload = JS 소스
+  timeout: 20
+oracle:
+  type: marker
+  value: "LEN=536870912"
+  field: out
+search:
+  kind: single
+  payload_file: probe.js
+budget:
+  minutes: 60

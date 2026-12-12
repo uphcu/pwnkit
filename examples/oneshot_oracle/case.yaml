@@ -1,0 +1,6 @@
+name: oneshot_oracle
+adapter: {kind: exec, path: ./target, delivery: stdin}
+control: {payload: "00\n", expect: {type: marker, value: "NO"}}
+search: {kind: brute, alphabet: hex, min_len: 1, max_len: 2}
+oracle: {type: marker, value: "WIN"}
+budget: {minutes: 2}

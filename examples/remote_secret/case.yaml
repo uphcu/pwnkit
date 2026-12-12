@@ -1,0 +1,23 @@
+name: remote_secret
+adapter:
+  kind: remote
+  host: 127.0.0.1
+  port: 9999
+  newline: true
+  shutdown_write: true
+  settle: 0.25
+  timeout: 3.0
+control:
+  payload: "zzz"
+  expect: {type: regex, value: "score=\\d+", field: out}
+oracle:
+  type: marker
+  value: "WIN "
+  field: out
+search:
+  kind: brute
+  alphabet: "k9x0"
+  min_len: 1
+  max_len: 3
+budget:
+  minutes: 5
