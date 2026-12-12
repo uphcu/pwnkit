@@ -1,6 +1,6 @@
 # pwnkit
 
-A lightweight, 4-layer binary testing, oracle-guided search, and crash-triage harness designed for security engineers and autonomous coding agents (with native **Grok Build** MCP integration).
+A lightweight, 4-layer binary testing, oracle-guided search, and crash-triage harness designed for security engineers and autonomous coding agents (with a zero-dependency stdio MCP server).
 
 Instead of writing fragile throwaway scripts for every local binary, VM, or TCP target, `pwnkit` fixes the execution, judgment, search, and persistence layers — and captures each target in a single declarative `case.yaml`.
 
@@ -24,7 +24,7 @@ Instead of writing fragile throwaway scripts for every local binary, VM, or TCP 
 - **Process-reuse detection & feasibility gating:** Benchmarks raw execution throughput, detects interactive process reuse automatically (measured **~19× speedup** on loop-capable targets), and estimates whether a search space fits inside the time budget before committing compute.
 - **Atomic SQLite ledger (`L3`):** Deduplicates payloads across parallel workers and sessions with lease-based atomic claims, binary+oracle content hashing, and crash fingerprinting.
 - **Fast crash capture:** One-shot non-interactive GDB trace (`trace.py`, measured ~469 ms) plus optional `nodump` wrapper (`scripts/nodump.c`) and core-dump tuning (`scripts/fast_crash.sh`).
-- **Native Grok Build / MCP support:** Zero-dependency stdio JSON-RPC 2.0 MCP server (`python3 -m pwnkit.mcp_server`) plus preconfigured `.grok/config.toml`, `.mcp.json`, and `AGENTS.md`.
+- **Zero-dependency MCP support:** Stdio JSON-RPC 2.0 MCP server (`python3 -m pwnkit.mcp_server`) with ready-to-use `.mcp.json`, `.grok/config.toml`, and `AGENTS.md`.
 
 ## Quick Start
 
@@ -54,9 +54,9 @@ python3 -m pwnkit stats examples/local_secret/case.yaml
 python3 -m pwnkit trace /path/to/case.yaml --payload AAAA
 ```
 
-## Grok Build (`xai-org/grok-build`) & MCP Integration
+## MCP Server Integration
 
-This repository ships with project-scoped `.grok/config.toml` and `.mcp.json`. When opened inside **Grok Build** (or any MCP-compatible coding agent), the agent gets six structured tools:
+This repository ships with `.mcp.json` and `.grok/config.toml` for MCP-compatible coding agents (Claude Code, Cursor, Grok Build, etc.), exposing six structured tools over stdio JSON-RPC 2.0:
 
 | MCP Tool | Purpose |
 | --- | --- |
@@ -67,10 +67,10 @@ This repository ships with project-scoped `.grok/config.toml` and `.mcp.json`. W
 | `pwnkit_trace` | Capture one-shot GDB signal, registers, backtrace, and stack |
 | `pwnkit_stats` | Read SQLite ledger statistics and verified wins |
 
-Or register it globally via the Grok Build CLI:
+Run directly as a stdio MCP server:
 
 ```bash
-grok mcp add pwnkit -- python3 -m pwnkit.mcp_server
+python3 -m pwnkit.mcp_server
 ```
 
 ## Example `case.yaml`

@@ -1,4 +1,4 @@
-# AGENTS.md — Grok Build & Coding Agent Instructions for `pwnkit`
+# AGENTS.md — Coding Agent Instructions for `pwnkit`
 
 This repository provides a 4-layer binary testing, oracle search, and crash-triage harness (`pwnkit`) with a native zero-dependency MCP server (`python3 -m pwnkit.mcp_server`).
 

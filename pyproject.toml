@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pwnkit"
 version = "0.2.0"
-description = "4-layer binary testing, oracle-guided search, and crash-triage harness with Grok Build MCP support"
+description = "4-layer binary testing, oracle-guided search, and crash-triage harness with a zero-dependency MCP server"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
